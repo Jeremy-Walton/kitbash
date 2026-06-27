@@ -1,0 +1,523 @@
+html {
+  color-scheme: light dark;
+}
+
+html[data-theme="light"] {
+  color-scheme: only light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: only dark;
+}
+
+/* Global scale defaults */
+:root {
+  /* Lightness bounds the "on" scales clamp to (darkest / lightest foreground). */
+  --color-scale-on-l-min: 0.12;
+  --color-scale-on-l-max: 0.96;
+
+  /* Background lightness at which the "on" color flips dark<->light, and how
+     sharply it snaps between the two bounds (higher = harder edge). */
+  --color-scale-on-l-threshold: 0.62;
+  --color-scale-on-l-steepness: 1000;
+
+  /* Chroma (tint intensity) for the subtle "on" scale and the louder "on-alt" scale. */
+  --color-scale-on-c: 0.04;
+  --color-scale-on-c-alt: 0.11;
+
+  /* Hue shift applied to the "on-alt" scale, for a complementary accent tint. */
+  --color-scale-on-h-alt-shift: 20;
+}
+
+/* Primary Scale */
+:root {
+  /* ── Core values (edit these to tune the scale) ───────────────── */
+
+  /* Source primary color */
+  --color-primary-l: 0.5407;
+  --color-primary-c: 0.1201;
+  --color-primary-h: 254.99;
+
+  --color-primary-on-l-min: var(--color-scale-on-l-min);
+  --color-primary-on-l-max: var(--color-scale-on-l-max);
+  --color-primary-on-l-threshold: var(--color-scale-on-l-threshold);
+  --color-primary-on-l-steepness: var(--color-scale-on-l-steepness);
+  --color-primary-on-c: var(--color-scale-on-c);
+  --color-primary-on-c-alt: var(--color-scale-on-c-alt);
+  --color-primary-on-h-alt-shift: var(--color-scale-on-h-alt-shift);
+
+  /* ── Generated scales ─────────────────────────────────────────── */
+
+  --color-primary-original: oklch(var(--color-primary-l) var(--color-primary-c) var(--color-primary-h));
+
+  --color-primary-plus-max:   light-dark(oklch(from var(--color-primary-original) 0.99 calc(c * 0.15) h), oklch(from var(--color-primary-original) 0.06 calc(c * 0.30) h));
+  --color-primary-plus-eight: light-dark(oklch(from var(--color-primary-original) calc(l + (1 - l) * 8 / 9) calc(c * (1 - 8 / 9)) h), oklch(from var(--color-primary-original) calc(l * (1 - 8 / 9)) calc(c * (1 - 8 / 9)) h));
+  --color-primary-plus-seven: light-dark(oklch(from var(--color-primary-original) calc(l + (1 - l) * 7 / 9) calc(c * (1 - 7 / 9)) h), oklch(from var(--color-primary-original) calc(l * (1 - 7 / 9)) calc(c * (1 - 7 / 9)) h));
+  --color-primary-plus-six:   light-dark(oklch(from var(--color-primary-original) calc(l + (1 - l) * 6 / 9) calc(c * (1 - 6 / 9)) h), oklch(from var(--color-primary-original) calc(l * (1 - 6 / 9)) calc(c * (1 - 6 / 9)) h));
+  --color-primary-plus-five:  light-dark(oklch(from var(--color-primary-original) calc(l + (1 - l) * 5 / 9) calc(c * (1 - 5 / 9)) h), oklch(from var(--color-primary-original) calc(l * (1 - 5 / 9)) calc(c * (1 - 5 / 9)) h));
+  --color-primary-plus-four:  light-dark(oklch(from var(--color-primary-original) calc(l + (1 - l) * 4 / 9) calc(c * (1 - 4 / 9)) h), oklch(from var(--color-primary-original) calc(l * (1 - 4 / 9)) calc(c * (1 - 4 / 9)) h));
+  --color-primary-plus-three: light-dark(oklch(from var(--color-primary-original) calc(l + (1 - l) * 3 / 9) calc(c * (1 - 3 / 9)) h), oklch(from var(--color-primary-original) calc(l * (1 - 3 / 9)) calc(c * (1 - 3 / 9)) h));
+  --color-primary-plus-two:   light-dark(oklch(from var(--color-primary-original) calc(l + (1 - l) * 2 / 9) calc(c * (1 - 2 / 9)) h), oklch(from var(--color-primary-original) calc(l * (1 - 2 / 9)) calc(c * (1 - 2 / 9)) h));
+  --color-primary-plus-one:   light-dark(oklch(from var(--color-primary-original) calc(l + (1 - l) * 1 / 9) calc(c * (1 - 1 / 9)) h), oklch(from var(--color-primary-original) calc(l * (1 - 1 / 9)) calc(c * (1 - 1 / 9)) h));
+  --color-primary-base: var(--color-primary-original);
+  --color-primary-minus-one:   light-dark(oklch(from var(--color-primary-original) calc(l * (1 - 1 / 9)) calc(c * (1 - 1 / 9)) h), oklch(from var(--color-primary-original) calc(l + (1 - l) * 1 / 9) calc(c * (1 - 1 / 9)) h));
+  --color-primary-minus-two:   light-dark(oklch(from var(--color-primary-original) calc(l * (1 - 2 / 9)) calc(c * (1 - 2 / 9)) h), oklch(from var(--color-primary-original) calc(l + (1 - l) * 2 / 9) calc(c * (1 - 2 / 9)) h));
+  --color-primary-minus-three: light-dark(oklch(from var(--color-primary-original) calc(l * (1 - 3 / 9)) calc(c * (1 - 3 / 9)) h), oklch(from var(--color-primary-original) calc(l + (1 - l) * 3 / 9) calc(c * (1 - 3 / 9)) h));
+  --color-primary-minus-four:  light-dark(oklch(from var(--color-primary-original) calc(l * (1 - 4 / 9)) calc(c * (1 - 4 / 9)) h), oklch(from var(--color-primary-original) calc(l + (1 - l) * 4 / 9) calc(c * (1 - 4 / 9)) h));
+  --color-primary-minus-five:  light-dark(oklch(from var(--color-primary-original) calc(l * (1 - 5 / 9)) calc(c * (1 - 5 / 9)) h), oklch(from var(--color-primary-original) calc(l + (1 - l) * 5 / 9) calc(c * (1 - 5 / 9)) h));
+  --color-primary-minus-six:   light-dark(oklch(from var(--color-primary-original) calc(l * (1 - 6 / 9)) calc(c * (1 - 6 / 9)) h), oklch(from var(--color-primary-original) calc(l + (1 - l) * 6 / 9) calc(c * (1 - 6 / 9)) h));
+  --color-primary-minus-seven: light-dark(oklch(from var(--color-primary-original) calc(l * (1 - 7 / 9)) calc(c * (1 - 7 / 9)) h), oklch(from var(--color-primary-original) calc(l + (1 - l) * 7 / 9) calc(c * (1 - 7 / 9)) h));
+  --color-primary-minus-eight: light-dark(oklch(from var(--color-primary-original) calc(l * (1 - 8 / 9)) calc(c * (1 - 8 / 9)) h), oklch(from var(--color-primary-original) calc(l + (1 - l) * 8 / 9) calc(c * (1 - 8 / 9)) h));
+  --color-primary-minus-max:   light-dark(oklch(from var(--color-primary-original) 0.06 calc(c * 0.30) h), oklch(from var(--color-primary-original) 0.99 calc(c * 0.15) h));
+
+  --color-primary-on-plus-max:   oklch(from var(--color-primary-plus-max)   clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c) h);
+  --color-primary-on-plus-eight: oklch(from var(--color-primary-plus-eight) clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c) h);
+  --color-primary-on-plus-seven: oklch(from var(--color-primary-plus-seven) clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c) h);
+  --color-primary-on-plus-six:   oklch(from var(--color-primary-plus-six)   clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c) h);
+  --color-primary-on-plus-five:  oklch(from var(--color-primary-plus-five)  clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c) h);
+  --color-primary-on-plus-four:  oklch(from var(--color-primary-plus-four)  clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c) h);
+  --color-primary-on-plus-three: oklch(from var(--color-primary-plus-three) clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c) h);
+  --color-primary-on-plus-two:   oklch(from var(--color-primary-plus-two)   clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c) h);
+  --color-primary-on-plus-one:   oklch(from var(--color-primary-plus-one)   clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c) h);
+  --color-primary-on-base:       oklch(from var(--color-primary-base)       clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c) h);
+  --color-primary-on-minus-one:   oklch(from var(--color-primary-minus-one)   clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c) h);
+  --color-primary-on-minus-two:   oklch(from var(--color-primary-minus-two)   clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c) h);
+  --color-primary-on-minus-three: oklch(from var(--color-primary-minus-three) clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c) h);
+  --color-primary-on-minus-four:  oklch(from var(--color-primary-minus-four)  clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c) h);
+  --color-primary-on-minus-five:  oklch(from var(--color-primary-minus-five)  clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c) h);
+  --color-primary-on-minus-six:   oklch(from var(--color-primary-minus-six)   clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c) h);
+  --color-primary-on-minus-seven: oklch(from var(--color-primary-minus-seven) clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c) h);
+  --color-primary-on-minus-eight: oklch(from var(--color-primary-minus-eight) clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c) h);
+  --color-primary-on-minus-max:   oklch(from var(--color-primary-minus-max)   clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c) h);
+
+  --color-primary-on-plus-max-alt:   oklch(from var(--color-primary-plus-max)   clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c-alt) calc(h + var(--color-primary-on-h-alt-shift)));
+  --color-primary-on-plus-eight-alt: oklch(from var(--color-primary-plus-eight) clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c-alt) calc(h + var(--color-primary-on-h-alt-shift)));
+  --color-primary-on-plus-seven-alt: oklch(from var(--color-primary-plus-seven) clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c-alt) calc(h + var(--color-primary-on-h-alt-shift)));
+  --color-primary-on-plus-six-alt:   oklch(from var(--color-primary-plus-six)   clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c-alt) calc(h + var(--color-primary-on-h-alt-shift)));
+  --color-primary-on-plus-five-alt:  oklch(from var(--color-primary-plus-five)  clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c-alt) calc(h + var(--color-primary-on-h-alt-shift)));
+  --color-primary-on-plus-four-alt:  oklch(from var(--color-primary-plus-four)  clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c-alt) calc(h + var(--color-primary-on-h-alt-shift)));
+  --color-primary-on-plus-three-alt: oklch(from var(--color-primary-plus-three) clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c-alt) calc(h + var(--color-primary-on-h-alt-shift)));
+  --color-primary-on-plus-two-alt:   oklch(from var(--color-primary-plus-two)   clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c-alt) calc(h + var(--color-primary-on-h-alt-shift)));
+  --color-primary-on-plus-one-alt:   oklch(from var(--color-primary-plus-one)   clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c-alt) calc(h + var(--color-primary-on-h-alt-shift)));
+  --color-primary-on-base-alt:       oklch(from var(--color-primary-base)       clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c-alt) calc(h + var(--color-primary-on-h-alt-shift)));
+  --color-primary-on-minus-one-alt:   oklch(from var(--color-primary-minus-one)   clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c-alt) calc(h + var(--color-primary-on-h-alt-shift)));
+  --color-primary-on-minus-two-alt:   oklch(from var(--color-primary-minus-two)   clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c-alt) calc(h + var(--color-primary-on-h-alt-shift)));
+  --color-primary-on-minus-three-alt: oklch(from var(--color-primary-minus-three) clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c-alt) calc(h + var(--color-primary-on-h-alt-shift)));
+  --color-primary-on-minus-four-alt:  oklch(from var(--color-primary-minus-four)  clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c-alt) calc(h + var(--color-primary-on-h-alt-shift)));
+  --color-primary-on-minus-five-alt:  oklch(from var(--color-primary-minus-five)  clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c-alt) calc(h + var(--color-primary-on-h-alt-shift)));
+  --color-primary-on-minus-six-alt:   oklch(from var(--color-primary-minus-six)   clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c-alt) calc(h + var(--color-primary-on-h-alt-shift)));
+  --color-primary-on-minus-seven-alt: oklch(from var(--color-primary-minus-seven) clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c-alt) calc(h + var(--color-primary-on-h-alt-shift)));
+  --color-primary-on-minus-eight-alt: oklch(from var(--color-primary-minus-eight) clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c-alt) calc(h + var(--color-primary-on-h-alt-shift)));
+  --color-primary-on-minus-max-alt:   oklch(from var(--color-primary-minus-max)   clamp(var(--color-primary-on-l-min), calc((var(--color-primary-on-l-threshold) - l) * var(--color-primary-on-l-steepness)), var(--color-primary-on-l-max)) var(--color-primary-on-c-alt) calc(h + var(--color-primary-on-h-alt-shift)));
+}
+
+/* Neutral Scale */
+:root {
+  /* ── Core values (edit these to tune the scale) ───────────────── */
+
+  /* Source neutral color */
+  --color-neutral-l: var(--color-primary-l);
+  --color-neutral-c: 0.02;
+  --color-neutral-h: var(--color-primary-h);
+
+  --color-neutral-on-l-min: var(--color-scale-on-l-min);
+  --color-neutral-on-l-max: var(--color-scale-on-l-max);
+  --color-neutral-on-l-threshold: var(--color-scale-on-l-threshold);
+  --color-neutral-on-l-steepness: var(--color-scale-on-l-steepness);
+  /* Near-grayscale foregrounds: tiny chroma on the primary hue, no alt hue shift. */
+  --color-neutral-on-c: 0.008;
+  --color-neutral-on-c-alt: 0.02;
+  --color-neutral-on-h-alt-shift: 0;
+
+  /* ── Generated scales ─────────────────────────────────────────── */
+
+  --color-neutral-original: oklch(var(--color-neutral-l) var(--color-neutral-c) var(--color-neutral-h));
+
+  --color-neutral-plus-max:   light-dark(oklch(from var(--color-neutral-original) 0.99 calc(c * 0.15) h), oklch(from var(--color-neutral-original) 0.06 calc(c * 0.30) h));
+  --color-neutral-plus-eight: light-dark(oklch(from var(--color-neutral-original) calc(l + (1 - l) * 8 / 9) calc(c * (1 - 8 / 9)) h), oklch(from var(--color-neutral-original) calc(l * (1 - 8 / 9)) calc(c * (1 - 8 / 9)) h));
+  --color-neutral-plus-seven: light-dark(oklch(from var(--color-neutral-original) calc(l + (1 - l) * 7 / 9) calc(c * (1 - 7 / 9)) h), oklch(from var(--color-neutral-original) calc(l * (1 - 7 / 9)) calc(c * (1 - 7 / 9)) h));
+  --color-neutral-plus-six:   light-dark(oklch(from var(--color-neutral-original) calc(l + (1 - l) * 6 / 9) calc(c * (1 - 6 / 9)) h), oklch(from var(--color-neutral-original) calc(l * (1 - 6 / 9)) calc(c * (1 - 6 / 9)) h));
+  --color-neutral-plus-five:  light-dark(oklch(from var(--color-neutral-original) calc(l + (1 - l) * 5 / 9) calc(c * (1 - 5 / 9)) h), oklch(from var(--color-neutral-original) calc(l * (1 - 5 / 9)) calc(c * (1 - 5 / 9)) h));
+  --color-neutral-plus-four:  light-dark(oklch(from var(--color-neutral-original) calc(l + (1 - l) * 4 / 9) calc(c * (1 - 4 / 9)) h), oklch(from var(--color-neutral-original) calc(l * (1 - 4 / 9)) calc(c * (1 - 4 / 9)) h));
+  --color-neutral-plus-three: light-dark(oklch(from var(--color-neutral-original) calc(l + (1 - l) * 3 / 9) calc(c * (1 - 3 / 9)) h), oklch(from var(--color-neutral-original) calc(l * (1 - 3 / 9)) calc(c * (1 - 3 / 9)) h));
+  --color-neutral-plus-two:   light-dark(oklch(from var(--color-neutral-original) calc(l + (1 - l) * 2 / 9) calc(c * (1 - 2 / 9)) h), oklch(from var(--color-neutral-original) calc(l * (1 - 2 / 9)) calc(c * (1 - 2 / 9)) h));
+  --color-neutral-plus-one:   light-dark(oklch(from var(--color-neutral-original) calc(l + (1 - l) * 1 / 9) calc(c * (1 - 1 / 9)) h), oklch(from var(--color-neutral-original) calc(l * (1 - 1 / 9)) calc(c * (1 - 1 / 9)) h));
+  --color-neutral-base: var(--color-neutral-original);
+  --color-neutral-minus-one:   light-dark(oklch(from var(--color-neutral-original) calc(l * (1 - 1 / 9)) calc(c * (1 - 1 / 9)) h), oklch(from var(--color-neutral-original) calc(l + (1 - l) * 1 / 9) calc(c * (1 - 1 / 9)) h));
+  --color-neutral-minus-two:   light-dark(oklch(from var(--color-neutral-original) calc(l * (1 - 2 / 9)) calc(c * (1 - 2 / 9)) h), oklch(from var(--color-neutral-original) calc(l + (1 - l) * 2 / 9) calc(c * (1 - 2 / 9)) h));
+  --color-neutral-minus-three: light-dark(oklch(from var(--color-neutral-original) calc(l * (1 - 3 / 9)) calc(c * (1 - 3 / 9)) h), oklch(from var(--color-neutral-original) calc(l + (1 - l) * 3 / 9) calc(c * (1 - 3 / 9)) h));
+  --color-neutral-minus-four:  light-dark(oklch(from var(--color-neutral-original) calc(l * (1 - 4 / 9)) calc(c * (1 - 4 / 9)) h), oklch(from var(--color-neutral-original) calc(l + (1 - l) * 4 / 9) calc(c * (1 - 4 / 9)) h));
+  --color-neutral-minus-five:  light-dark(oklch(from var(--color-neutral-original) calc(l * (1 - 5 / 9)) calc(c * (1 - 5 / 9)) h), oklch(from var(--color-neutral-original) calc(l + (1 - l) * 5 / 9) calc(c * (1 - 5 / 9)) h));
+  --color-neutral-minus-six:   light-dark(oklch(from var(--color-neutral-original) calc(l * (1 - 6 / 9)) calc(c * (1 - 6 / 9)) h), oklch(from var(--color-neutral-original) calc(l + (1 - l) * 6 / 9) calc(c * (1 - 6 / 9)) h));
+  --color-neutral-minus-seven: light-dark(oklch(from var(--color-neutral-original) calc(l * (1 - 7 / 9)) calc(c * (1 - 7 / 9)) h), oklch(from var(--color-neutral-original) calc(l + (1 - l) * 7 / 9) calc(c * (1 - 7 / 9)) h));
+  --color-neutral-minus-eight: light-dark(oklch(from var(--color-neutral-original) calc(l * (1 - 8 / 9)) calc(c * (1 - 8 / 9)) h), oklch(from var(--color-neutral-original) calc(l + (1 - l) * 8 / 9) calc(c * (1 - 8 / 9)) h));
+  --color-neutral-minus-max:   light-dark(oklch(from var(--color-neutral-original) 0.06 calc(c * 0.30) h), oklch(from var(--color-neutral-original) 0.99 calc(c * 0.15) h));
+
+  --color-neutral-on-plus-max:   oklch(from var(--color-neutral-plus-max)   clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c) h);
+  --color-neutral-on-plus-eight: oklch(from var(--color-neutral-plus-eight) clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c) h);
+  --color-neutral-on-plus-seven: oklch(from var(--color-neutral-plus-seven) clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c) h);
+  --color-neutral-on-plus-six:   oklch(from var(--color-neutral-plus-six)   clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c) h);
+  --color-neutral-on-plus-five:  oklch(from var(--color-neutral-plus-five)  clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c) h);
+  --color-neutral-on-plus-four:  oklch(from var(--color-neutral-plus-four)  clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c) h);
+  --color-neutral-on-plus-three: oklch(from var(--color-neutral-plus-three) clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c) h);
+  --color-neutral-on-plus-two:   oklch(from var(--color-neutral-plus-two)   clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c) h);
+  --color-neutral-on-plus-one:   oklch(from var(--color-neutral-plus-one)   clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c) h);
+  --color-neutral-on-base:       oklch(from var(--color-neutral-base)       clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c) h);
+  --color-neutral-on-minus-one:   oklch(from var(--color-neutral-minus-one)   clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c) h);
+  --color-neutral-on-minus-two:   oklch(from var(--color-neutral-minus-two)   clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c) h);
+  --color-neutral-on-minus-three: oklch(from var(--color-neutral-minus-three) clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c) h);
+  --color-neutral-on-minus-four:  oklch(from var(--color-neutral-minus-four)  clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c) h);
+  --color-neutral-on-minus-five:  oklch(from var(--color-neutral-minus-five)  clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c) h);
+  --color-neutral-on-minus-six:   oklch(from var(--color-neutral-minus-six)   clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c) h);
+  --color-neutral-on-minus-seven: oklch(from var(--color-neutral-minus-seven) clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c) h);
+  --color-neutral-on-minus-eight: oklch(from var(--color-neutral-minus-eight) clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c) h);
+  --color-neutral-on-minus-max:   oklch(from var(--color-neutral-minus-max)   clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c) h);
+
+  --color-neutral-on-plus-max-alt:   oklch(from var(--color-neutral-plus-max)   clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c-alt) calc(h + var(--color-neutral-on-h-alt-shift)));
+  --color-neutral-on-plus-eight-alt: oklch(from var(--color-neutral-plus-eight) clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c-alt) calc(h + var(--color-neutral-on-h-alt-shift)));
+  --color-neutral-on-plus-seven-alt: oklch(from var(--color-neutral-plus-seven) clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c-alt) calc(h + var(--color-neutral-on-h-alt-shift)));
+  --color-neutral-on-plus-six-alt:   oklch(from var(--color-neutral-plus-six)   clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c-alt) calc(h + var(--color-neutral-on-h-alt-shift)));
+  --color-neutral-on-plus-five-alt:  oklch(from var(--color-neutral-plus-five)  clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c-alt) calc(h + var(--color-neutral-on-h-alt-shift)));
+  --color-neutral-on-plus-four-alt:  oklch(from var(--color-neutral-plus-four)  clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c-alt) calc(h + var(--color-neutral-on-h-alt-shift)));
+  --color-neutral-on-plus-three-alt: oklch(from var(--color-neutral-plus-three) clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c-alt) calc(h + var(--color-neutral-on-h-alt-shift)));
+  --color-neutral-on-plus-two-alt:   oklch(from var(--color-neutral-plus-two)   clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c-alt) calc(h + var(--color-neutral-on-h-alt-shift)));
+  --color-neutral-on-plus-one-alt:   oklch(from var(--color-neutral-plus-one)   clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c-alt) calc(h + var(--color-neutral-on-h-alt-shift)));
+  --color-neutral-on-base-alt:       oklch(from var(--color-neutral-base)       clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c-alt) calc(h + var(--color-neutral-on-h-alt-shift)));
+  --color-neutral-on-minus-one-alt:   oklch(from var(--color-neutral-minus-one)   clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c-alt) calc(h + var(--color-neutral-on-h-alt-shift)));
+  --color-neutral-on-minus-two-alt:   oklch(from var(--color-neutral-minus-two)   clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c-alt) calc(h + var(--color-neutral-on-h-alt-shift)));
+  --color-neutral-on-minus-three-alt: oklch(from var(--color-neutral-minus-three) clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c-alt) calc(h + var(--color-neutral-on-h-alt-shift)));
+  --color-neutral-on-minus-four-alt:  oklch(from var(--color-neutral-minus-four)  clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c-alt) calc(h + var(--color-neutral-on-h-alt-shift)));
+  --color-neutral-on-minus-five-alt:  oklch(from var(--color-neutral-minus-five)  clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c-alt) calc(h + var(--color-neutral-on-h-alt-shift)));
+  --color-neutral-on-minus-six-alt:   oklch(from var(--color-neutral-minus-six)   clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c-alt) calc(h + var(--color-neutral-on-h-alt-shift)));
+  --color-neutral-on-minus-seven-alt: oklch(from var(--color-neutral-minus-seven) clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c-alt) calc(h + var(--color-neutral-on-h-alt-shift)));
+  --color-neutral-on-minus-eight-alt: oklch(from var(--color-neutral-minus-eight) clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c-alt) calc(h + var(--color-neutral-on-h-alt-shift)));
+  --color-neutral-on-minus-max-alt:   oklch(from var(--color-neutral-minus-max)   clamp(var(--color-neutral-on-l-min), calc((var(--color-neutral-on-l-threshold) - l) * var(--color-neutral-on-l-steepness)), var(--color-neutral-on-l-max)) var(--color-neutral-on-c-alt) calc(h + var(--color-neutral-on-h-alt-shift)));
+}
+
+/* Alerts Danger Scale */
+:root {
+  /* ── Core values (edit these to tune the scale) ───────────────── */
+
+  /* Source alerts-danger color */
+  --color-alerts-danger-l: 0.6311;
+  --color-alerts-danger-c: 0.2545;
+  --color-alerts-danger-h: 28.85;
+
+  --color-alerts-danger-on-l-min: var(--color-scale-on-l-min);
+  --color-alerts-danger-on-l-max: var(--color-scale-on-l-max);
+  --color-alerts-danger-on-l-threshold: var(--color-scale-on-l-threshold);
+  --color-alerts-danger-on-l-steepness: var(--color-scale-on-l-steepness);
+  --color-alerts-danger-on-c: var(--color-scale-on-c);
+  --color-alerts-danger-on-c-alt: var(--color-scale-on-c-alt);
+  --color-alerts-danger-on-h-alt-shift: var(--color-scale-on-h-alt-shift);
+
+  /* ── Generated scales ─────────────────────────────────────────── */
+
+  --color-alerts-danger-original: oklch(var(--color-alerts-danger-l) var(--color-alerts-danger-c) var(--color-alerts-danger-h));
+
+  --color-alerts-danger-plus-max:   light-dark(oklch(from var(--color-alerts-danger-original) 0.99 calc(c * 0.15) h), oklch(from var(--color-alerts-danger-original) 0.06 calc(c * 0.30) h));
+  --color-alerts-danger-plus-eight: light-dark(oklch(from var(--color-alerts-danger-original) calc(l + (1 - l) * 8 / 9) calc(c * (1 - 8 / 9)) h), oklch(from var(--color-alerts-danger-original) calc(l * (1 - 8 / 9)) calc(c * (1 - 8 / 9)) h));
+  --color-alerts-danger-plus-seven: light-dark(oklch(from var(--color-alerts-danger-original) calc(l + (1 - l) * 7 / 9) calc(c * (1 - 7 / 9)) h), oklch(from var(--color-alerts-danger-original) calc(l * (1 - 7 / 9)) calc(c * (1 - 7 / 9)) h));
+  --color-alerts-danger-plus-six:   light-dark(oklch(from var(--color-alerts-danger-original) calc(l + (1 - l) * 6 / 9) calc(c * (1 - 6 / 9)) h), oklch(from var(--color-alerts-danger-original) calc(l * (1 - 6 / 9)) calc(c * (1 - 6 / 9)) h));
+  --color-alerts-danger-plus-five:  light-dark(oklch(from var(--color-alerts-danger-original) calc(l + (1 - l) * 5 / 9) calc(c * (1 - 5 / 9)) h), oklch(from var(--color-alerts-danger-original) calc(l * (1 - 5 / 9)) calc(c * (1 - 5 / 9)) h));
+  --color-alerts-danger-plus-four:  light-dark(oklch(from var(--color-alerts-danger-original) calc(l + (1 - l) * 4 / 9) calc(c * (1 - 4 / 9)) h), oklch(from var(--color-alerts-danger-original) calc(l * (1 - 4 / 9)) calc(c * (1 - 4 / 9)) h));
+  --color-alerts-danger-plus-three: light-dark(oklch(from var(--color-alerts-danger-original) calc(l + (1 - l) * 3 / 9) calc(c * (1 - 3 / 9)) h), oklch(from var(--color-alerts-danger-original) calc(l * (1 - 3 / 9)) calc(c * (1 - 3 / 9)) h));
+  --color-alerts-danger-plus-two:   light-dark(oklch(from var(--color-alerts-danger-original) calc(l + (1 - l) * 2 / 9) calc(c * (1 - 2 / 9)) h), oklch(from var(--color-alerts-danger-original) calc(l * (1 - 2 / 9)) calc(c * (1 - 2 / 9)) h));
+  --color-alerts-danger-plus-one:   light-dark(oklch(from var(--color-alerts-danger-original) calc(l + (1 - l) * 1 / 9) calc(c * (1 - 1 / 9)) h), oklch(from var(--color-alerts-danger-original) calc(l * (1 - 1 / 9)) calc(c * (1 - 1 / 9)) h));
+  --color-alerts-danger-base: var(--color-alerts-danger-original);
+  --color-alerts-danger-minus-one:   light-dark(oklch(from var(--color-alerts-danger-original) calc(l * (1 - 1 / 9)) calc(c * (1 - 1 / 9)) h), oklch(from var(--color-alerts-danger-original) calc(l + (1 - l) * 1 / 9) calc(c * (1 - 1 / 9)) h));
+  --color-alerts-danger-minus-two:   light-dark(oklch(from var(--color-alerts-danger-original) calc(l * (1 - 2 / 9)) calc(c * (1 - 2 / 9)) h), oklch(from var(--color-alerts-danger-original) calc(l + (1 - l) * 2 / 9) calc(c * (1 - 2 / 9)) h));
+  --color-alerts-danger-minus-three: light-dark(oklch(from var(--color-alerts-danger-original) calc(l * (1 - 3 / 9)) calc(c * (1 - 3 / 9)) h), oklch(from var(--color-alerts-danger-original) calc(l + (1 - l) * 3 / 9) calc(c * (1 - 3 / 9)) h));
+  --color-alerts-danger-minus-four:  light-dark(oklch(from var(--color-alerts-danger-original) calc(l * (1 - 4 / 9)) calc(c * (1 - 4 / 9)) h), oklch(from var(--color-alerts-danger-original) calc(l + (1 - l) * 4 / 9) calc(c * (1 - 4 / 9)) h));
+  --color-alerts-danger-minus-five:  light-dark(oklch(from var(--color-alerts-danger-original) calc(l * (1 - 5 / 9)) calc(c * (1 - 5 / 9)) h), oklch(from var(--color-alerts-danger-original) calc(l + (1 - l) * 5 / 9) calc(c * (1 - 5 / 9)) h));
+  --color-alerts-danger-minus-six:   light-dark(oklch(from var(--color-alerts-danger-original) calc(l * (1 - 6 / 9)) calc(c * (1 - 6 / 9)) h), oklch(from var(--color-alerts-danger-original) calc(l + (1 - l) * 6 / 9) calc(c * (1 - 6 / 9)) h));
+  --color-alerts-danger-minus-seven: light-dark(oklch(from var(--color-alerts-danger-original) calc(l * (1 - 7 / 9)) calc(c * (1 - 7 / 9)) h), oklch(from var(--color-alerts-danger-original) calc(l + (1 - l) * 7 / 9) calc(c * (1 - 7 / 9)) h));
+  --color-alerts-danger-minus-eight: light-dark(oklch(from var(--color-alerts-danger-original) calc(l * (1 - 8 / 9)) calc(c * (1 - 8 / 9)) h), oklch(from var(--color-alerts-danger-original) calc(l + (1 - l) * 8 / 9) calc(c * (1 - 8 / 9)) h));
+  --color-alerts-danger-minus-max:   light-dark(oklch(from var(--color-alerts-danger-original) 0.06 calc(c * 0.30) h), oklch(from var(--color-alerts-danger-original) 0.99 calc(c * 0.15) h));
+
+  --color-alerts-danger-on-plus-max:   oklch(from var(--color-alerts-danger-plus-max)   clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c) h);
+  --color-alerts-danger-on-plus-eight: oklch(from var(--color-alerts-danger-plus-eight) clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c) h);
+  --color-alerts-danger-on-plus-seven: oklch(from var(--color-alerts-danger-plus-seven) clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c) h);
+  --color-alerts-danger-on-plus-six:   oklch(from var(--color-alerts-danger-plus-six)   clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c) h);
+  --color-alerts-danger-on-plus-five:  oklch(from var(--color-alerts-danger-plus-five)  clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c) h);
+  --color-alerts-danger-on-plus-four:  oklch(from var(--color-alerts-danger-plus-four)  clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c) h);
+  --color-alerts-danger-on-plus-three: oklch(from var(--color-alerts-danger-plus-three) clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c) h);
+  --color-alerts-danger-on-plus-two:   oklch(from var(--color-alerts-danger-plus-two)   clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c) h);
+  --color-alerts-danger-on-plus-one:   oklch(from var(--color-alerts-danger-plus-one)   clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c) h);
+  --color-alerts-danger-on-base:       oklch(from var(--color-alerts-danger-base)       clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c) h);
+  --color-alerts-danger-on-minus-one:   oklch(from var(--color-alerts-danger-minus-one)   clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c) h);
+  --color-alerts-danger-on-minus-two:   oklch(from var(--color-alerts-danger-minus-two)   clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c) h);
+  --color-alerts-danger-on-minus-three: oklch(from var(--color-alerts-danger-minus-three) clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c) h);
+  --color-alerts-danger-on-minus-four:  oklch(from var(--color-alerts-danger-minus-four)  clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c) h);
+  --color-alerts-danger-on-minus-five:  oklch(from var(--color-alerts-danger-minus-five)  clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c) h);
+  --color-alerts-danger-on-minus-six:   oklch(from var(--color-alerts-danger-minus-six)   clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c) h);
+  --color-alerts-danger-on-minus-seven: oklch(from var(--color-alerts-danger-minus-seven) clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c) h);
+  --color-alerts-danger-on-minus-eight: oklch(from var(--color-alerts-danger-minus-eight) clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c) h);
+  --color-alerts-danger-on-minus-max:   oklch(from var(--color-alerts-danger-minus-max)   clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c) h);
+
+  --color-alerts-danger-on-plus-max-alt:   oklch(from var(--color-alerts-danger-plus-max)   clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c-alt) calc(h + var(--color-alerts-danger-on-h-alt-shift)));
+  --color-alerts-danger-on-plus-eight-alt: oklch(from var(--color-alerts-danger-plus-eight) clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c-alt) calc(h + var(--color-alerts-danger-on-h-alt-shift)));
+  --color-alerts-danger-on-plus-seven-alt: oklch(from var(--color-alerts-danger-plus-seven) clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c-alt) calc(h + var(--color-alerts-danger-on-h-alt-shift)));
+  --color-alerts-danger-on-plus-six-alt:   oklch(from var(--color-alerts-danger-plus-six)   clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c-alt) calc(h + var(--color-alerts-danger-on-h-alt-shift)));
+  --color-alerts-danger-on-plus-five-alt:  oklch(from var(--color-alerts-danger-plus-five)  clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c-alt) calc(h + var(--color-alerts-danger-on-h-alt-shift)));
+  --color-alerts-danger-on-plus-four-alt:  oklch(from var(--color-alerts-danger-plus-four)  clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c-alt) calc(h + var(--color-alerts-danger-on-h-alt-shift)));
+  --color-alerts-danger-on-plus-three-alt: oklch(from var(--color-alerts-danger-plus-three) clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c-alt) calc(h + var(--color-alerts-danger-on-h-alt-shift)));
+  --color-alerts-danger-on-plus-two-alt:   oklch(from var(--color-alerts-danger-plus-two)   clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c-alt) calc(h + var(--color-alerts-danger-on-h-alt-shift)));
+  --color-alerts-danger-on-plus-one-alt:   oklch(from var(--color-alerts-danger-plus-one)   clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c-alt) calc(h + var(--color-alerts-danger-on-h-alt-shift)));
+  --color-alerts-danger-on-base-alt:       oklch(from var(--color-alerts-danger-base)       clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c-alt) calc(h + var(--color-alerts-danger-on-h-alt-shift)));
+  --color-alerts-danger-on-minus-one-alt:   oklch(from var(--color-alerts-danger-minus-one)   clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c-alt) calc(h + var(--color-alerts-danger-on-h-alt-shift)));
+  --color-alerts-danger-on-minus-two-alt:   oklch(from var(--color-alerts-danger-minus-two)   clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c-alt) calc(h + var(--color-alerts-danger-on-h-alt-shift)));
+  --color-alerts-danger-on-minus-three-alt: oklch(from var(--color-alerts-danger-minus-three) clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c-alt) calc(h + var(--color-alerts-danger-on-h-alt-shift)));
+  --color-alerts-danger-on-minus-four-alt:  oklch(from var(--color-alerts-danger-minus-four)  clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c-alt) calc(h + var(--color-alerts-danger-on-h-alt-shift)));
+  --color-alerts-danger-on-minus-five-alt:  oklch(from var(--color-alerts-danger-minus-five)  clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c-alt) calc(h + var(--color-alerts-danger-on-h-alt-shift)));
+  --color-alerts-danger-on-minus-six-alt:   oklch(from var(--color-alerts-danger-minus-six)   clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c-alt) calc(h + var(--color-alerts-danger-on-h-alt-shift)));
+  --color-alerts-danger-on-minus-seven-alt: oklch(from var(--color-alerts-danger-minus-seven) clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c-alt) calc(h + var(--color-alerts-danger-on-h-alt-shift)));
+  --color-alerts-danger-on-minus-eight-alt: oklch(from var(--color-alerts-danger-minus-eight) clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c-alt) calc(h + var(--color-alerts-danger-on-h-alt-shift)));
+  --color-alerts-danger-on-minus-max-alt:   oklch(from var(--color-alerts-danger-minus-max)   clamp(var(--color-alerts-danger-on-l-min), calc((var(--color-alerts-danger-on-l-threshold) - l) * var(--color-alerts-danger-on-l-steepness)), var(--color-alerts-danger-on-l-max)) var(--color-alerts-danger-on-c-alt) calc(h + var(--color-alerts-danger-on-h-alt-shift)));
+}
+
+/* Alerts Info Scale */
+:root {
+  /* ── Core values (edit these to tune the scale) ───────────────── */
+
+  /* Source alerts-info color */
+  --color-alerts-info-l: 0.6311;
+  --color-alerts-info-c: 0.1159;
+  --color-alerts-info-h: 236.12;
+
+  --color-alerts-info-on-l-min: var(--color-scale-on-l-min);
+  --color-alerts-info-on-l-max: var(--color-scale-on-l-max);
+  --color-alerts-info-on-l-threshold: var(--color-scale-on-l-threshold);
+  --color-alerts-info-on-l-steepness: var(--color-scale-on-l-steepness);
+  --color-alerts-info-on-c: var(--color-scale-on-c);
+  --color-alerts-info-on-c-alt: var(--color-scale-on-c-alt);
+  --color-alerts-info-on-h-alt-shift: var(--color-scale-on-h-alt-shift);
+
+  /* ── Generated scales ─────────────────────────────────────────── */
+
+  --color-alerts-info-original: oklch(var(--color-alerts-info-l) var(--color-alerts-info-c) var(--color-alerts-info-h));
+
+  --color-alerts-info-plus-max:   light-dark(oklch(from var(--color-alerts-info-original) 0.99 calc(c * 0.15) h), oklch(from var(--color-alerts-info-original) 0.06 calc(c * 0.30) h));
+  --color-alerts-info-plus-eight: light-dark(oklch(from var(--color-alerts-info-original) calc(l + (1 - l) * 8 / 9) calc(c * (1 - 8 / 9)) h), oklch(from var(--color-alerts-info-original) calc(l * (1 - 8 / 9)) calc(c * (1 - 8 / 9)) h));
+  --color-alerts-info-plus-seven: light-dark(oklch(from var(--color-alerts-info-original) calc(l + (1 - l) * 7 / 9) calc(c * (1 - 7 / 9)) h), oklch(from var(--color-alerts-info-original) calc(l * (1 - 7 / 9)) calc(c * (1 - 7 / 9)) h));
+  --color-alerts-info-plus-six:   light-dark(oklch(from var(--color-alerts-info-original) calc(l + (1 - l) * 6 / 9) calc(c * (1 - 6 / 9)) h), oklch(from var(--color-alerts-info-original) calc(l * (1 - 6 / 9)) calc(c * (1 - 6 / 9)) h));
+  --color-alerts-info-plus-five:  light-dark(oklch(from var(--color-alerts-info-original) calc(l + (1 - l) * 5 / 9) calc(c * (1 - 5 / 9)) h), oklch(from var(--color-alerts-info-original) calc(l * (1 - 5 / 9)) calc(c * (1 - 5 / 9)) h));
+  --color-alerts-info-plus-four:  light-dark(oklch(from var(--color-alerts-info-original) calc(l + (1 - l) * 4 / 9) calc(c * (1 - 4 / 9)) h), oklch(from var(--color-alerts-info-original) calc(l * (1 - 4 / 9)) calc(c * (1 - 4 / 9)) h));
+  --color-alerts-info-plus-three: light-dark(oklch(from var(--color-alerts-info-original) calc(l + (1 - l) * 3 / 9) calc(c * (1 - 3 / 9)) h), oklch(from var(--color-alerts-info-original) calc(l * (1 - 3 / 9)) calc(c * (1 - 3 / 9)) h));
+  --color-alerts-info-plus-two:   light-dark(oklch(from var(--color-alerts-info-original) calc(l + (1 - l) * 2 / 9) calc(c * (1 - 2 / 9)) h), oklch(from var(--color-alerts-info-original) calc(l * (1 - 2 / 9)) calc(c * (1 - 2 / 9)) h));
+  --color-alerts-info-plus-one:   light-dark(oklch(from var(--color-alerts-info-original) calc(l + (1 - l) * 1 / 9) calc(c * (1 - 1 / 9)) h), oklch(from var(--color-alerts-info-original) calc(l * (1 - 1 / 9)) calc(c * (1 - 1 / 9)) h));
+  --color-alerts-info-base: var(--color-alerts-info-original);
+  --color-alerts-info-minus-one:   light-dark(oklch(from var(--color-alerts-info-original) calc(l * (1 - 1 / 9)) calc(c * (1 - 1 / 9)) h), oklch(from var(--color-alerts-info-original) calc(l + (1 - l) * 1 / 9) calc(c * (1 - 1 / 9)) h));
+  --color-alerts-info-minus-two:   light-dark(oklch(from var(--color-alerts-info-original) calc(l * (1 - 2 / 9)) calc(c * (1 - 2 / 9)) h), oklch(from var(--color-alerts-info-original) calc(l + (1 - l) * 2 / 9) calc(c * (1 - 2 / 9)) h));
+  --color-alerts-info-minus-three: light-dark(oklch(from var(--color-alerts-info-original) calc(l * (1 - 3 / 9)) calc(c * (1 - 3 / 9)) h), oklch(from var(--color-alerts-info-original) calc(l + (1 - l) * 3 / 9) calc(c * (1 - 3 / 9)) h));
+  --color-alerts-info-minus-four:  light-dark(oklch(from var(--color-alerts-info-original) calc(l * (1 - 4 / 9)) calc(c * (1 - 4 / 9)) h), oklch(from var(--color-alerts-info-original) calc(l + (1 - l) * 4 / 9) calc(c * (1 - 4 / 9)) h));
+  --color-alerts-info-minus-five:  light-dark(oklch(from var(--color-alerts-info-original) calc(l * (1 - 5 / 9)) calc(c * (1 - 5 / 9)) h), oklch(from var(--color-alerts-info-original) calc(l + (1 - l) * 5 / 9) calc(c * (1 - 5 / 9)) h));
+  --color-alerts-info-minus-six:   light-dark(oklch(from var(--color-alerts-info-original) calc(l * (1 - 6 / 9)) calc(c * (1 - 6 / 9)) h), oklch(from var(--color-alerts-info-original) calc(l + (1 - l) * 6 / 9) calc(c * (1 - 6 / 9)) h));
+  --color-alerts-info-minus-seven: light-dark(oklch(from var(--color-alerts-info-original) calc(l * (1 - 7 / 9)) calc(c * (1 - 7 / 9)) h), oklch(from var(--color-alerts-info-original) calc(l + (1 - l) * 7 / 9) calc(c * (1 - 7 / 9)) h));
+  --color-alerts-info-minus-eight: light-dark(oklch(from var(--color-alerts-info-original) calc(l * (1 - 8 / 9)) calc(c * (1 - 8 / 9)) h), oklch(from var(--color-alerts-info-original) calc(l + (1 - l) * 8 / 9) calc(c * (1 - 8 / 9)) h));
+  --color-alerts-info-minus-max:   light-dark(oklch(from var(--color-alerts-info-original) 0.06 calc(c * 0.30) h), oklch(from var(--color-alerts-info-original) 0.99 calc(c * 0.15) h));
+
+  --color-alerts-info-on-plus-max:   oklch(from var(--color-alerts-info-plus-max)   clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c) h);
+  --color-alerts-info-on-plus-eight: oklch(from var(--color-alerts-info-plus-eight) clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c) h);
+  --color-alerts-info-on-plus-seven: oklch(from var(--color-alerts-info-plus-seven) clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c) h);
+  --color-alerts-info-on-plus-six:   oklch(from var(--color-alerts-info-plus-six)   clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c) h);
+  --color-alerts-info-on-plus-five:  oklch(from var(--color-alerts-info-plus-five)  clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c) h);
+  --color-alerts-info-on-plus-four:  oklch(from var(--color-alerts-info-plus-four)  clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c) h);
+  --color-alerts-info-on-plus-three: oklch(from var(--color-alerts-info-plus-three) clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c) h);
+  --color-alerts-info-on-plus-two:   oklch(from var(--color-alerts-info-plus-two)   clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c) h);
+  --color-alerts-info-on-plus-one:   oklch(from var(--color-alerts-info-plus-one)   clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c) h);
+  --color-alerts-info-on-base:       oklch(from var(--color-alerts-info-base)       clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c) h);
+  --color-alerts-info-on-minus-one:   oklch(from var(--color-alerts-info-minus-one)   clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c) h);
+  --color-alerts-info-on-minus-two:   oklch(from var(--color-alerts-info-minus-two)   clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c) h);
+  --color-alerts-info-on-minus-three: oklch(from var(--color-alerts-info-minus-three) clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c) h);
+  --color-alerts-info-on-minus-four:  oklch(from var(--color-alerts-info-minus-four)  clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c) h);
+  --color-alerts-info-on-minus-five:  oklch(from var(--color-alerts-info-minus-five)  clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c) h);
+  --color-alerts-info-on-minus-six:   oklch(from var(--color-alerts-info-minus-six)   clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c) h);
+  --color-alerts-info-on-minus-seven: oklch(from var(--color-alerts-info-minus-seven) clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c) h);
+  --color-alerts-info-on-minus-eight: oklch(from var(--color-alerts-info-minus-eight) clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c) h);
+  --color-alerts-info-on-minus-max:   oklch(from var(--color-alerts-info-minus-max)   clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c) h);
+
+  --color-alerts-info-on-plus-max-alt:   oklch(from var(--color-alerts-info-plus-max)   clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c-alt) calc(h + var(--color-alerts-info-on-h-alt-shift)));
+  --color-alerts-info-on-plus-eight-alt: oklch(from var(--color-alerts-info-plus-eight) clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c-alt) calc(h + var(--color-alerts-info-on-h-alt-shift)));
+  --color-alerts-info-on-plus-seven-alt: oklch(from var(--color-alerts-info-plus-seven) clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c-alt) calc(h + var(--color-alerts-info-on-h-alt-shift)));
+  --color-alerts-info-on-plus-six-alt:   oklch(from var(--color-alerts-info-plus-six)   clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c-alt) calc(h + var(--color-alerts-info-on-h-alt-shift)));
+  --color-alerts-info-on-plus-five-alt:  oklch(from var(--color-alerts-info-plus-five)  clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c-alt) calc(h + var(--color-alerts-info-on-h-alt-shift)));
+  --color-alerts-info-on-plus-four-alt:  oklch(from var(--color-alerts-info-plus-four)  clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c-alt) calc(h + var(--color-alerts-info-on-h-alt-shift)));
+  --color-alerts-info-on-plus-three-alt: oklch(from var(--color-alerts-info-plus-three) clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c-alt) calc(h + var(--color-alerts-info-on-h-alt-shift)));
+  --color-alerts-info-on-plus-two-alt:   oklch(from var(--color-alerts-info-plus-two)   clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c-alt) calc(h + var(--color-alerts-info-on-h-alt-shift)));
+  --color-alerts-info-on-plus-one-alt:   oklch(from var(--color-alerts-info-plus-one)   clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c-alt) calc(h + var(--color-alerts-info-on-h-alt-shift)));
+  --color-alerts-info-on-base-alt:       oklch(from var(--color-alerts-info-base)       clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c-alt) calc(h + var(--color-alerts-info-on-h-alt-shift)));
+  --color-alerts-info-on-minus-one-alt:   oklch(from var(--color-alerts-info-minus-one)   clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c-alt) calc(h + var(--color-alerts-info-on-h-alt-shift)));
+  --color-alerts-info-on-minus-two-alt:   oklch(from var(--color-alerts-info-minus-two)   clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c-alt) calc(h + var(--color-alerts-info-on-h-alt-shift)));
+  --color-alerts-info-on-minus-three-alt: oklch(from var(--color-alerts-info-minus-three) clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c-alt) calc(h + var(--color-alerts-info-on-h-alt-shift)));
+  --color-alerts-info-on-minus-four-alt:  oklch(from var(--color-alerts-info-minus-four)  clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c-alt) calc(h + var(--color-alerts-info-on-h-alt-shift)));
+  --color-alerts-info-on-minus-five-alt:  oklch(from var(--color-alerts-info-minus-five)  clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c-alt) calc(h + var(--color-alerts-info-on-h-alt-shift)));
+  --color-alerts-info-on-minus-six-alt:   oklch(from var(--color-alerts-info-minus-six)   clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c-alt) calc(h + var(--color-alerts-info-on-h-alt-shift)));
+  --color-alerts-info-on-minus-seven-alt: oklch(from var(--color-alerts-info-minus-seven) clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c-alt) calc(h + var(--color-alerts-info-on-h-alt-shift)));
+  --color-alerts-info-on-minus-eight-alt: oklch(from var(--color-alerts-info-minus-eight) clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c-alt) calc(h + var(--color-alerts-info-on-h-alt-shift)));
+  --color-alerts-info-on-minus-max-alt:   oklch(from var(--color-alerts-info-minus-max)   clamp(var(--color-alerts-info-on-l-min), calc((var(--color-alerts-info-on-l-threshold) - l) * var(--color-alerts-info-on-l-steepness)), var(--color-alerts-info-on-l-max)) var(--color-alerts-info-on-c-alt) calc(h + var(--color-alerts-info-on-h-alt-shift)));
+}
+
+/* Alerts Notice Scale */
+:root {
+  /* ── Core values (edit these to tune the scale) ───────────────── */
+
+  /* Source alerts-notice color */
+  --color-alerts-notice-l: 0.6311;
+  --color-alerts-notice-c: 0.1727;
+  --color-alerts-notice-h: 141.88;
+
+  --color-alerts-notice-on-l-min: var(--color-scale-on-l-min);
+  --color-alerts-notice-on-l-max: var(--color-scale-on-l-max);
+  --color-alerts-notice-on-l-threshold: var(--color-scale-on-l-threshold);
+  --color-alerts-notice-on-l-steepness: var(--color-scale-on-l-steepness);
+  --color-alerts-notice-on-c: var(--color-scale-on-c);
+  --color-alerts-notice-on-c-alt: var(--color-scale-on-c-alt);
+  --color-alerts-notice-on-h-alt-shift: var(--color-scale-on-h-alt-shift);
+
+  /* ── Generated scales ─────────────────────────────────────────── */
+
+  --color-alerts-notice-original: oklch(var(--color-alerts-notice-l) var(--color-alerts-notice-c) var(--color-alerts-notice-h));
+
+  --color-alerts-notice-plus-max:   light-dark(oklch(from var(--color-alerts-notice-original) 0.99 calc(c * 0.15) h), oklch(from var(--color-alerts-notice-original) 0.06 calc(c * 0.30) h));
+  --color-alerts-notice-plus-eight: light-dark(oklch(from var(--color-alerts-notice-original) calc(l + (1 - l) * 8 / 9) calc(c * (1 - 8 / 9)) h), oklch(from var(--color-alerts-notice-original) calc(l * (1 - 8 / 9)) calc(c * (1 - 8 / 9)) h));
+  --color-alerts-notice-plus-seven: light-dark(oklch(from var(--color-alerts-notice-original) calc(l + (1 - l) * 7 / 9) calc(c * (1 - 7 / 9)) h), oklch(from var(--color-alerts-notice-original) calc(l * (1 - 7 / 9)) calc(c * (1 - 7 / 9)) h));
+  --color-alerts-notice-plus-six:   light-dark(oklch(from var(--color-alerts-notice-original) calc(l + (1 - l) * 6 / 9) calc(c * (1 - 6 / 9)) h), oklch(from var(--color-alerts-notice-original) calc(l * (1 - 6 / 9)) calc(c * (1 - 6 / 9)) h));
+  --color-alerts-notice-plus-five:  light-dark(oklch(from var(--color-alerts-notice-original) calc(l + (1 - l) * 5 / 9) calc(c * (1 - 5 / 9)) h), oklch(from var(--color-alerts-notice-original) calc(l * (1 - 5 / 9)) calc(c * (1 - 5 / 9)) h));
+  --color-alerts-notice-plus-four:  light-dark(oklch(from var(--color-alerts-notice-original) calc(l + (1 - l) * 4 / 9) calc(c * (1 - 4 / 9)) h), oklch(from var(--color-alerts-notice-original) calc(l * (1 - 4 / 9)) calc(c * (1 - 4 / 9)) h));
+  --color-alerts-notice-plus-three: light-dark(oklch(from var(--color-alerts-notice-original) calc(l + (1 - l) * 3 / 9) calc(c * (1 - 3 / 9)) h), oklch(from var(--color-alerts-notice-original) calc(l * (1 - 3 / 9)) calc(c * (1 - 3 / 9)) h));
+  --color-alerts-notice-plus-two:   light-dark(oklch(from var(--color-alerts-notice-original) calc(l + (1 - l) * 2 / 9) calc(c * (1 - 2 / 9)) h), oklch(from var(--color-alerts-notice-original) calc(l * (1 - 2 / 9)) calc(c * (1 - 2 / 9)) h));
+  --color-alerts-notice-plus-one:   light-dark(oklch(from var(--color-alerts-notice-original) calc(l + (1 - l) * 1 / 9) calc(c * (1 - 1 / 9)) h), oklch(from var(--color-alerts-notice-original) calc(l * (1 - 1 / 9)) calc(c * (1 - 1 / 9)) h));
+  --color-alerts-notice-base: var(--color-alerts-notice-original);
+  --color-alerts-notice-minus-one:   light-dark(oklch(from var(--color-alerts-notice-original) calc(l * (1 - 1 / 9)) calc(c * (1 - 1 / 9)) h), oklch(from var(--color-alerts-notice-original) calc(l + (1 - l) * 1 / 9) calc(c * (1 - 1 / 9)) h));
+  --color-alerts-notice-minus-two:   light-dark(oklch(from var(--color-alerts-notice-original) calc(l * (1 - 2 / 9)) calc(c * (1 - 2 / 9)) h), oklch(from var(--color-alerts-notice-original) calc(l + (1 - l) * 2 / 9) calc(c * (1 - 2 / 9)) h));
+  --color-alerts-notice-minus-three: light-dark(oklch(from var(--color-alerts-notice-original) calc(l * (1 - 3 / 9)) calc(c * (1 - 3 / 9)) h), oklch(from var(--color-alerts-notice-original) calc(l + (1 - l) * 3 / 9) calc(c * (1 - 3 / 9)) h));
+  --color-alerts-notice-minus-four:  light-dark(oklch(from var(--color-alerts-notice-original) calc(l * (1 - 4 / 9)) calc(c * (1 - 4 / 9)) h), oklch(from var(--color-alerts-notice-original) calc(l + (1 - l) * 4 / 9) calc(c * (1 - 4 / 9)) h));
+  --color-alerts-notice-minus-five:  light-dark(oklch(from var(--color-alerts-notice-original) calc(l * (1 - 5 / 9)) calc(c * (1 - 5 / 9)) h), oklch(from var(--color-alerts-notice-original) calc(l + (1 - l) * 5 / 9) calc(c * (1 - 5 / 9)) h));
+  --color-alerts-notice-minus-six:   light-dark(oklch(from var(--color-alerts-notice-original) calc(l * (1 - 6 / 9)) calc(c * (1 - 6 / 9)) h), oklch(from var(--color-alerts-notice-original) calc(l + (1 - l) * 6 / 9) calc(c * (1 - 6 / 9)) h));
+  --color-alerts-notice-minus-seven: light-dark(oklch(from var(--color-alerts-notice-original) calc(l * (1 - 7 / 9)) calc(c * (1 - 7 / 9)) h), oklch(from var(--color-alerts-notice-original) calc(l + (1 - l) * 7 / 9) calc(c * (1 - 7 / 9)) h));
+  --color-alerts-notice-minus-eight: light-dark(oklch(from var(--color-alerts-notice-original) calc(l * (1 - 8 / 9)) calc(c * (1 - 8 / 9)) h), oklch(from var(--color-alerts-notice-original) calc(l + (1 - l) * 8 / 9) calc(c * (1 - 8 / 9)) h));
+  --color-alerts-notice-minus-max:   light-dark(oklch(from var(--color-alerts-notice-original) 0.06 calc(c * 0.30) h), oklch(from var(--color-alerts-notice-original) 0.99 calc(c * 0.15) h));
+
+  --color-alerts-notice-on-plus-max:   oklch(from var(--color-alerts-notice-plus-max)   clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c) h);
+  --color-alerts-notice-on-plus-eight: oklch(from var(--color-alerts-notice-plus-eight) clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c) h);
+  --color-alerts-notice-on-plus-seven: oklch(from var(--color-alerts-notice-plus-seven) clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c) h);
+  --color-alerts-notice-on-plus-six:   oklch(from var(--color-alerts-notice-plus-six)   clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c) h);
+  --color-alerts-notice-on-plus-five:  oklch(from var(--color-alerts-notice-plus-five)  clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c) h);
+  --color-alerts-notice-on-plus-four:  oklch(from var(--color-alerts-notice-plus-four)  clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c) h);
+  --color-alerts-notice-on-plus-three: oklch(from var(--color-alerts-notice-plus-three) clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c) h);
+  --color-alerts-notice-on-plus-two:   oklch(from var(--color-alerts-notice-plus-two)   clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c) h);
+  --color-alerts-notice-on-plus-one:   oklch(from var(--color-alerts-notice-plus-one)   clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c) h);
+  --color-alerts-notice-on-base:       oklch(from var(--color-alerts-notice-base)       clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c) h);
+  --color-alerts-notice-on-minus-one:   oklch(from var(--color-alerts-notice-minus-one)   clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c) h);
+  --color-alerts-notice-on-minus-two:   oklch(from var(--color-alerts-notice-minus-two)   clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c) h);
+  --color-alerts-notice-on-minus-three: oklch(from var(--color-alerts-notice-minus-three) clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c) h);
+  --color-alerts-notice-on-minus-four:  oklch(from var(--color-alerts-notice-minus-four)  clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c) h);
+  --color-alerts-notice-on-minus-five:  oklch(from var(--color-alerts-notice-minus-five)  clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c) h);
+  --color-alerts-notice-on-minus-six:   oklch(from var(--color-alerts-notice-minus-six)   clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c) h);
+  --color-alerts-notice-on-minus-seven: oklch(from var(--color-alerts-notice-minus-seven) clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c) h);
+  --color-alerts-notice-on-minus-eight: oklch(from var(--color-alerts-notice-minus-eight) clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c) h);
+  --color-alerts-notice-on-minus-max:   oklch(from var(--color-alerts-notice-minus-max)   clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c) h);
+
+  --color-alerts-notice-on-plus-max-alt:   oklch(from var(--color-alerts-notice-plus-max)   clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c-alt) calc(h + var(--color-alerts-notice-on-h-alt-shift)));
+  --color-alerts-notice-on-plus-eight-alt: oklch(from var(--color-alerts-notice-plus-eight) clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c-alt) calc(h + var(--color-alerts-notice-on-h-alt-shift)));
+  --color-alerts-notice-on-plus-seven-alt: oklch(from var(--color-alerts-notice-plus-seven) clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c-alt) calc(h + var(--color-alerts-notice-on-h-alt-shift)));
+  --color-alerts-notice-on-plus-six-alt:   oklch(from var(--color-alerts-notice-plus-six)   clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c-alt) calc(h + var(--color-alerts-notice-on-h-alt-shift)));
+  --color-alerts-notice-on-plus-five-alt:  oklch(from var(--color-alerts-notice-plus-five)  clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c-alt) calc(h + var(--color-alerts-notice-on-h-alt-shift)));
+  --color-alerts-notice-on-plus-four-alt:  oklch(from var(--color-alerts-notice-plus-four)  clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c-alt) calc(h + var(--color-alerts-notice-on-h-alt-shift)));
+  --color-alerts-notice-on-plus-three-alt: oklch(from var(--color-alerts-notice-plus-three) clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c-alt) calc(h + var(--color-alerts-notice-on-h-alt-shift)));
+  --color-alerts-notice-on-plus-two-alt:   oklch(from var(--color-alerts-notice-plus-two)   clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c-alt) calc(h + var(--color-alerts-notice-on-h-alt-shift)));
+  --color-alerts-notice-on-plus-one-alt:   oklch(from var(--color-alerts-notice-plus-one)   clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c-alt) calc(h + var(--color-alerts-notice-on-h-alt-shift)));
+  --color-alerts-notice-on-base-alt:       oklch(from var(--color-alerts-notice-base)       clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c-alt) calc(h + var(--color-alerts-notice-on-h-alt-shift)));
+  --color-alerts-notice-on-minus-one-alt:   oklch(from var(--color-alerts-notice-minus-one)   clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c-alt) calc(h + var(--color-alerts-notice-on-h-alt-shift)));
+  --color-alerts-notice-on-minus-two-alt:   oklch(from var(--color-alerts-notice-minus-two)   clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c-alt) calc(h + var(--color-alerts-notice-on-h-alt-shift)));
+  --color-alerts-notice-on-minus-three-alt: oklch(from var(--color-alerts-notice-minus-three) clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c-alt) calc(h + var(--color-alerts-notice-on-h-alt-shift)));
+  --color-alerts-notice-on-minus-four-alt:  oklch(from var(--color-alerts-notice-minus-four)  clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c-alt) calc(h + var(--color-alerts-notice-on-h-alt-shift)));
+  --color-alerts-notice-on-minus-five-alt:  oklch(from var(--color-alerts-notice-minus-five)  clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c-alt) calc(h + var(--color-alerts-notice-on-h-alt-shift)));
+  --color-alerts-notice-on-minus-six-alt:   oklch(from var(--color-alerts-notice-minus-six)   clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c-alt) calc(h + var(--color-alerts-notice-on-h-alt-shift)));
+  --color-alerts-notice-on-minus-seven-alt: oklch(from var(--color-alerts-notice-minus-seven) clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c-alt) calc(h + var(--color-alerts-notice-on-h-alt-shift)));
+  --color-alerts-notice-on-minus-eight-alt: oklch(from var(--color-alerts-notice-minus-eight) clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c-alt) calc(h + var(--color-alerts-notice-on-h-alt-shift)));
+  --color-alerts-notice-on-minus-max-alt:   oklch(from var(--color-alerts-notice-minus-max)   clamp(var(--color-alerts-notice-on-l-min), calc((var(--color-alerts-notice-on-l-threshold) - l) * var(--color-alerts-notice-on-l-steepness)), var(--color-alerts-notice-on-l-max)) var(--color-alerts-notice-on-c-alt) calc(h + var(--color-alerts-notice-on-h-alt-shift)));
+}
+
+/* Alerts Warning Scale */
+:root {
+  /* ── Core values (edit these to tune the scale) ───────────────── */
+
+  /* Source alerts-warning color */
+  --color-alerts-warning-l: 0.6311;
+  --color-alerts-warning-c: 0.1159;
+  --color-alerts-warning-h: 90;
+
+  --color-alerts-warning-on-l-min: var(--color-scale-on-l-min);
+  --color-alerts-warning-on-l-max: var(--color-scale-on-l-max);
+  --color-alerts-warning-on-l-threshold: var(--color-scale-on-l-threshold);
+  --color-alerts-warning-on-l-steepness: var(--color-scale-on-l-steepness);
+  --color-alerts-warning-on-c: var(--color-scale-on-c);
+  --color-alerts-warning-on-c-alt: var(--color-scale-on-c-alt);
+  --color-alerts-warning-on-h-alt-shift: var(--color-scale-on-h-alt-shift);
+
+  /* ── Generated scales ─────────────────────────────────────────── */
+
+  --color-alerts-warning-original: oklch(var(--color-alerts-warning-l) var(--color-alerts-warning-c) var(--color-alerts-warning-h));
+
+  --color-alerts-warning-plus-max:   light-dark(oklch(from var(--color-alerts-warning-original) 0.99 calc(c * 0.15) h), oklch(from var(--color-alerts-warning-original) 0.06 calc(c * 0.30) h));
+  --color-alerts-warning-plus-eight: light-dark(oklch(from var(--color-alerts-warning-original) calc(l + (1 - l) * 8 / 9) calc(c * (1 - 8 / 9)) h), oklch(from var(--color-alerts-warning-original) calc(l * (1 - 8 / 9)) calc(c * (1 - 8 / 9)) h));
+  --color-alerts-warning-plus-seven: light-dark(oklch(from var(--color-alerts-warning-original) calc(l + (1 - l) * 7 / 9) calc(c * (1 - 7 / 9)) h), oklch(from var(--color-alerts-warning-original) calc(l * (1 - 7 / 9)) calc(c * (1 - 7 / 9)) h));
+  --color-alerts-warning-plus-six:   light-dark(oklch(from var(--color-alerts-warning-original) calc(l + (1 - l) * 6 / 9) calc(c * (1 - 6 / 9)) h), oklch(from var(--color-alerts-warning-original) calc(l * (1 - 6 / 9)) calc(c * (1 - 6 / 9)) h));
+  --color-alerts-warning-plus-five:  light-dark(oklch(from var(--color-alerts-warning-original) calc(l + (1 - l) * 5 / 9) calc(c * (1 - 5 / 9)) h), oklch(from var(--color-alerts-warning-original) calc(l * (1 - 5 / 9)) calc(c * (1 - 5 / 9)) h));
+  --color-alerts-warning-plus-four:  light-dark(oklch(from var(--color-alerts-warning-original) calc(l + (1 - l) * 4 / 9) calc(c * (1 - 4 / 9)) h), oklch(from var(--color-alerts-warning-original) calc(l * (1 - 4 / 9)) calc(c * (1 - 4 / 9)) h));
+  --color-alerts-warning-plus-three: light-dark(oklch(from var(--color-alerts-warning-original) calc(l + (1 - l) * 3 / 9) calc(c * (1 - 3 / 9)) h), oklch(from var(--color-alerts-warning-original) calc(l * (1 - 3 / 9)) calc(c * (1 - 3 / 9)) h));
+  --color-alerts-warning-plus-two:   light-dark(oklch(from var(--color-alerts-warning-original) calc(l + (1 - l) * 2 / 9) calc(c * (1 - 2 / 9)) h), oklch(from var(--color-alerts-warning-original) calc(l * (1 - 2 / 9)) calc(c * (1 - 2 / 9)) h));
+  --color-alerts-warning-plus-one:   light-dark(oklch(from var(--color-alerts-warning-original) calc(l + (1 - l) * 1 / 9) calc(c * (1 - 1 / 9)) h), oklch(from var(--color-alerts-warning-original) calc(l * (1 - 1 / 9)) calc(c * (1 - 1 / 9)) h));
+  --color-alerts-warning-base: var(--color-alerts-warning-original);
+  --color-alerts-warning-minus-one:   light-dark(oklch(from var(--color-alerts-warning-original) calc(l * (1 - 1 / 9)) calc(c * (1 - 1 / 9)) h), oklch(from var(--color-alerts-warning-original) calc(l + (1 - l) * 1 / 9) calc(c * (1 - 1 / 9)) h));
+  --color-alerts-warning-minus-two:   light-dark(oklch(from var(--color-alerts-warning-original) calc(l * (1 - 2 / 9)) calc(c * (1 - 2 / 9)) h), oklch(from var(--color-alerts-warning-original) calc(l + (1 - l) * 2 / 9) calc(c * (1 - 2 / 9)) h));
+  --color-alerts-warning-minus-three: light-dark(oklch(from var(--color-alerts-warning-original) calc(l * (1 - 3 / 9)) calc(c * (1 - 3 / 9)) h), oklch(from var(--color-alerts-warning-original) calc(l + (1 - l) * 3 / 9) calc(c * (1 - 3 / 9)) h));
+  --color-alerts-warning-minus-four:  light-dark(oklch(from var(--color-alerts-warning-original) calc(l * (1 - 4 / 9)) calc(c * (1 - 4 / 9)) h), oklch(from var(--color-alerts-warning-original) calc(l + (1 - l) * 4 / 9) calc(c * (1 - 4 / 9)) h));
+  --color-alerts-warning-minus-five:  light-dark(oklch(from var(--color-alerts-warning-original) calc(l * (1 - 5 / 9)) calc(c * (1 - 5 / 9)) h), oklch(from var(--color-alerts-warning-original) calc(l + (1 - l) * 5 / 9) calc(c * (1 - 5 / 9)) h));
+  --color-alerts-warning-minus-six:   light-dark(oklch(from var(--color-alerts-warning-original) calc(l * (1 - 6 / 9)) calc(c * (1 - 6 / 9)) h), oklch(from var(--color-alerts-warning-original) calc(l + (1 - l) * 6 / 9) calc(c * (1 - 6 / 9)) h));
+  --color-alerts-warning-minus-seven: light-dark(oklch(from var(--color-alerts-warning-original) calc(l * (1 - 7 / 9)) calc(c * (1 - 7 / 9)) h), oklch(from var(--color-alerts-warning-original) calc(l + (1 - l) * 7 / 9) calc(c * (1 - 7 / 9)) h));
+  --color-alerts-warning-minus-eight: light-dark(oklch(from var(--color-alerts-warning-original) calc(l * (1 - 8 / 9)) calc(c * (1 - 8 / 9)) h), oklch(from var(--color-alerts-warning-original) calc(l + (1 - l) * 8 / 9) calc(c * (1 - 8 / 9)) h));
+  --color-alerts-warning-minus-max:   light-dark(oklch(from var(--color-alerts-warning-original) 0.06 calc(c * 0.30) h), oklch(from var(--color-alerts-warning-original) 0.99 calc(c * 0.15) h));
+
+  --color-alerts-warning-on-plus-max:   oklch(from var(--color-alerts-warning-plus-max)   clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c) h);
+  --color-alerts-warning-on-plus-eight: oklch(from var(--color-alerts-warning-plus-eight) clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c) h);
+  --color-alerts-warning-on-plus-seven: oklch(from var(--color-alerts-warning-plus-seven) clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c) h);
+  --color-alerts-warning-on-plus-six:   oklch(from var(--color-alerts-warning-plus-six)   clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c) h);
+  --color-alerts-warning-on-plus-five:  oklch(from var(--color-alerts-warning-plus-five)  clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c) h);
+  --color-alerts-warning-on-plus-four:  oklch(from var(--color-alerts-warning-plus-four)  clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c) h);
+  --color-alerts-warning-on-plus-three: oklch(from var(--color-alerts-warning-plus-three) clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c) h);
+  --color-alerts-warning-on-plus-two:   oklch(from var(--color-alerts-warning-plus-two)   clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c) h);
+  --color-alerts-warning-on-plus-one:   oklch(from var(--color-alerts-warning-plus-one)   clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c) h);
+  --color-alerts-warning-on-base:       oklch(from var(--color-alerts-warning-base)       clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c) h);
+  --color-alerts-warning-on-minus-one:   oklch(from var(--color-alerts-warning-minus-one)   clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c) h);
+  --color-alerts-warning-on-minus-two:   oklch(from var(--color-alerts-warning-minus-two)   clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c) h);
+  --color-alerts-warning-on-minus-three: oklch(from var(--color-alerts-warning-minus-three) clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c) h);
+  --color-alerts-warning-on-minus-four:  oklch(from var(--color-alerts-warning-minus-four)  clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c) h);
+  --color-alerts-warning-on-minus-five:  oklch(from var(--color-alerts-warning-minus-five)  clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c) h);
+  --color-alerts-warning-on-minus-six:   oklch(from var(--color-alerts-warning-minus-six)   clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c) h);
+  --color-alerts-warning-on-minus-seven: oklch(from var(--color-alerts-warning-minus-seven) clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c) h);
+  --color-alerts-warning-on-minus-eight: oklch(from var(--color-alerts-warning-minus-eight) clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c) h);
+  --color-alerts-warning-on-minus-max:   oklch(from var(--color-alerts-warning-minus-max)   clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c) h);
+
+  --color-alerts-warning-on-plus-max-alt:   oklch(from var(--color-alerts-warning-plus-max)   clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c-alt) calc(h + var(--color-alerts-warning-on-h-alt-shift)));
+  --color-alerts-warning-on-plus-eight-alt: oklch(from var(--color-alerts-warning-plus-eight) clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c-alt) calc(h + var(--color-alerts-warning-on-h-alt-shift)));
+  --color-alerts-warning-on-plus-seven-alt: oklch(from var(--color-alerts-warning-plus-seven) clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c-alt) calc(h + var(--color-alerts-warning-on-h-alt-shift)));
+  --color-alerts-warning-on-plus-six-alt:   oklch(from var(--color-alerts-warning-plus-six)   clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c-alt) calc(h + var(--color-alerts-warning-on-h-alt-shift)));
+  --color-alerts-warning-on-plus-five-alt:  oklch(from var(--color-alerts-warning-plus-five)  clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c-alt) calc(h + var(--color-alerts-warning-on-h-alt-shift)));
+  --color-alerts-warning-on-plus-four-alt:  oklch(from var(--color-alerts-warning-plus-four)  clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c-alt) calc(h + var(--color-alerts-warning-on-h-alt-shift)));
+  --color-alerts-warning-on-plus-three-alt: oklch(from var(--color-alerts-warning-plus-three) clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c-alt) calc(h + var(--color-alerts-warning-on-h-alt-shift)));
+  --color-alerts-warning-on-plus-two-alt:   oklch(from var(--color-alerts-warning-plus-two)   clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c-alt) calc(h + var(--color-alerts-warning-on-h-alt-shift)));
+  --color-alerts-warning-on-plus-one-alt:   oklch(from var(--color-alerts-warning-plus-one)   clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c-alt) calc(h + var(--color-alerts-warning-on-h-alt-shift)));
+  --color-alerts-warning-on-base-alt:       oklch(from var(--color-alerts-warning-base)       clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c-alt) calc(h + var(--color-alerts-warning-on-h-alt-shift)));
+  --color-alerts-warning-on-minus-one-alt:   oklch(from var(--color-alerts-warning-minus-one)   clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c-alt) calc(h + var(--color-alerts-warning-on-h-alt-shift)));
+  --color-alerts-warning-on-minus-two-alt:   oklch(from var(--color-alerts-warning-minus-two)   clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c-alt) calc(h + var(--color-alerts-warning-on-h-alt-shift)));
+  --color-alerts-warning-on-minus-three-alt: oklch(from var(--color-alerts-warning-minus-three) clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c-alt) calc(h + var(--color-alerts-warning-on-h-alt-shift)));
+  --color-alerts-warning-on-minus-four-alt:  oklch(from var(--color-alerts-warning-minus-four)  clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c-alt) calc(h + var(--color-alerts-warning-on-h-alt-shift)));
+  --color-alerts-warning-on-minus-five-alt:  oklch(from var(--color-alerts-warning-minus-five)  clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c-alt) calc(h + var(--color-alerts-warning-on-h-alt-shift)));
+  --color-alerts-warning-on-minus-six-alt:   oklch(from var(--color-alerts-warning-minus-six)   clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c-alt) calc(h + var(--color-alerts-warning-on-h-alt-shift)));
+  --color-alerts-warning-on-minus-seven-alt: oklch(from var(--color-alerts-warning-minus-seven) clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c-alt) calc(h + var(--color-alerts-warning-on-h-alt-shift)));
+  --color-alerts-warning-on-minus-eight-alt: oklch(from var(--color-alerts-warning-minus-eight) clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c-alt) calc(h + var(--color-alerts-warning-on-h-alt-shift)));
+  --color-alerts-warning-on-minus-max-alt:   oklch(from var(--color-alerts-warning-minus-max)   clamp(var(--color-alerts-warning-on-l-min), calc((var(--color-alerts-warning-on-l-threshold) - l) * var(--color-alerts-warning-on-l-steepness)), var(--color-alerts-warning-on-l-max)) var(--color-alerts-warning-on-c-alt) calc(h + var(--color-alerts-warning-on-h-alt-shift)));
+}

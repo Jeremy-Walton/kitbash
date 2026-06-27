@@ -1,0 +1,47 @@
+.card {
+  --background: var(--color-primary-base);
+  --on-background: var(--color-primary-on-base);
+  --on-background-alt: var(--color-primary-on-alt-base);
+
+  background-color: var(--background);
+  color: var(--on-background);
+
+  border-radius: 10px;
+  padding: 0.5rem;
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+
+  box-shadow:
+    0 1px 2px light-dark(oklch(0 0 0 / 0.06), transparent),
+    0 4px 12px light-dark(oklch(0 0 0 / 0.05), transparent),
+    0 10px 24px light-dark(oklch(0 0 0 / 0.04), transparent),
+    inset 0 0 0 1px light-dark(transparent, oklch(from var(--background) calc(l + 0.5) c h / 0.25)),
+    0 0 10px light-dark(transparent, oklch(from var(--background) calc(l + 0.5) c h / 0.12)),
+    0 0 3px light-dark(transparent, oklch(from var(--background) calc(l + 0.5) c h / 0.2));
+
+  .card__label {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-block-end: 0.4rem;
+
+    color: var(--on-background-alt);
+
+  }
+
+  .card__title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin-block-end: 0.35rem;
+    line-height: 1.35;
+    color: var(--on-background);
+  }
+
+  .card__body {
+    font-size: 0.8rem;
+    line-height: 1.5;
+
+    color: var(--on-background-alt);
+  }
+}
